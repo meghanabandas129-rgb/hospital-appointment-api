@@ -24,6 +24,36 @@ export async function getPatientById(id: number) {
   });
 }
 
+export async function searchPatients(search: string) {
+  return prisma.patient.findMany({
+    where: {
+      OR: [
+        {
+          name: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+        {
+          email: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+        {
+          phone: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+      ],
+    },
+    orderBy: {
+      name: "asc",
+    },
+  });
+}
+
 export async function updatePatient(
   id: number,
   data: UpdatePatientInput
