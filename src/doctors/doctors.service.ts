@@ -24,6 +24,20 @@ export async function getDoctorById(id: number) {
   });
 }
 
+export async function listDoctorsBySpecialty(specialty: string) {
+  return prisma.doctor.findMany({
+    where: {
+      specialty: {
+        equals: specialty,
+        mode: "insensitive",
+      },
+    },
+    orderBy: {
+      name: "asc",
+    },
+  });
+}
+
 export async function updateDoctor(
   id: number,
   data: UpdateDoctorInput
